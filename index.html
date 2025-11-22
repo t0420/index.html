@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLICITUD PARA LA EVALUACIÓN DE LA CONFORMIDAD DE NOM-001-SEDE-2012</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            font-size: 11pt;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 16pt;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 25px 0 15px 0;
+            background: #e8e8e8;
+            padding: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            border: 2px solid #000;
+        }
+
+        td {
+            border: 1px solid #000;
+            padding: 6px 8px;
+            vertical-align: middle;
+            font-size: 10pt;
+        }
+
+        .label-cell {
+            font-weight: bold;
+            background: #f5f5f5;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            border: none;
+            background: white;
+            padding: 4px;
+            font-size: 10pt;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #4a90e2;
+            background: #fffef0;
+        }
+
+        /* Fila 1: Razón Social */
+        .row-razon-social .label-cell {
+            width: 18%;
+        }
+
+        /* Fila 2: Número contrato, fechas */
+        .row-contratos td:nth-child(1) { width: 18%; }
+        .row-contratos td:nth-child(2) { width: 15%; }
+        .row-contratos td:nth-child(3) { width: 18%; }
+        .row-contratos td:nth-child(4) { width: 15%; }
+        .row-contratos td:nth-child(5) { width: 18%; }
+        .row-contratos td:nth-child(6) { width: 16%; }
+
+        /* Fila identificación */
+        .row-identificacion td:nth-child(1) { width: 18%; }
+        .row-identificacion td:nth-child(2) { width: 20%; }
+        .row-identificacion td:nth-child(3) { width: 18%; }
+        .row-identificacion td:nth-child(4) { width: 44%; }
+
+        /* Domicilio - números */
+        .row-numeros td:nth-child(1) { width: 18%; }
+        .row-numeros td:nth-child(2) { width: 15%; }
+        .row-numeros td:nth-child(3) { width: 18%; }
+        .row-numeros td:nth-child(4) { width: 15%; }
+
+        /* CP y Estado */
+        .row-cp-estado td:nth-child(1) { width: 18%; }
+        .row-cp-estado td:nth-child(2) { width: 12%; }
+        .row-cp-estado td:nth-child(3) { width: 18%; }
+        .row-cp-estado td:nth-child(4) { width: 52%; }
+
+        /* Teléfono y correo */
+        .row-tel-email td:nth-child(1) { width: 18%; }
+        .row-tel-email td:nth-child(2) { width: 20%; }
+        .row-tel-email td:nth-child(3) { width: 18%; }
+        .row-tel-email td:nth-child(4) { width: 44%; }
+
+        /* Características - primera fila */
+        .row-caracteristicas td:nth-child(1) { width: 18%; }
+        .row-caracteristicas td:nth-child(2) { width: 15%; }
+        .row-caracteristicas td:nth-child(3) { width: 18%; }
+        .row-caracteristicas td:nth-child(4) { width: 49%; }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 4px 0;
+        }
+
+        .checkbox-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: 15px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            font-weight: normal;
+            font-size: 10pt;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .notes {
+            margin: 20px 0;
+            font-size: 10pt;
+            line-height: 1.6;
+        }
+
+        .notes ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+
+        .notes li {
+            margin-bottom: 8px;
+        }
+
+        .signature-section {
+            margin-top: 40px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .signature-line {
+            border-top: 2px solid #000;
+            width: 300px;
+            margin-top: 50px;
+        }
+
+        .submit-btn {
+            background: #4a90e2;
+            color: white;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14pt;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .submit-btn:hover {
+            background: #357abd;
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        @media print {
+            .submit-btn { display: none; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+        }
+
+        @media screen and (max-width: 768px) {
+            .container { padding: 20px; }
+            table { font-size: 9pt; }
+            input, select { font-size: 9pt; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SOLICITUD PARA LA EVALUACIÓN DE LA CONFORMIDAD DE NOM-001-SEDE-2012</h1>
+
+        <div class="message success" id="successMsg">✓ Formulario enviado exitosamente</div>
+        <div class="message error" id="errorMsg">✗ Error al enviar. Intente nuevamente.</div>
+
+        <form id="serviceForm">
+            
+            <h2>INFORMACIÓN GENERAL DEL SERVICIO</h2>
+            <table>
+                <tr class="row-razon-social">
+                    <td class="label-cell">RAZÓN SOCIAL:</td>
+                    <td colspan="5"><input type="text" name="razon_social" required></td>
+                </tr>
+                <tr class="row-contratos">
+                    <td class="label-cell">NUMERO DE CONTRATO:</td>
+                    <td><input type="text" name="numero_contrato" required></td>
+                    <td class="label-cell">FECHA FIRMA DE CONTRATO:</td>
+                    <td><input type="date" name="fecha_firma" required></td>
+                    <td class="label-cell">FECHA DE SOLICITUD:</td>
+                    <td><input type="date" name="fecha_solicitud" required></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">NOMBRE COMERCIAL (en su caso):</td>
+                    <td colspan="5"><input type="text" name="nombre_comercial"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">RFC (Personas Morales):</td>
+                    <td colspan="5"><input type="text" name="rfc" pattern="[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}" placeholder="Ej: ABC123456XYZ" required></td>
+                </tr>
+                <tr class="row-identificacion">
+                    <td class="label-cell">IDENTIFICACIÓN (Personas Físicas):</td>
+                    <td>
+                        <select name="tipo_identificacion" required>
+                            <option value="">Seleccione...</option>
+                            <option value="INE/IFE">INE/IFE</option>
+                            <option value="CURP">CURP</option>
+                            <option value="Credencial Elector">Credencial Elector</option>
+                            <option value="Cartilla Militar">Cartilla Militar</option>
+                            <option value="Pasaporte">Pasaporte</option>
+                            <option value="Forma Migratoria">Forma Migratoria</option>
+                        </select>
+                    </td>
+                    <td class="label-cell">No. DE IDENTIFICACIÓN:</td>
+                    <td colspan="5"><input type="text" name="numero_identificacion" required></td>
+                </tr>
+                <tr>
+    <td class="label-cell">CLASIFICACIÓN DE LA ACTIVIDAD DE LA INSTALACIÓN CONFORME AL SCIAN:</td>
+    <td colspan="5">
+        <input type="text" name="clasificacion_scian" placeholder="Código SCIAN" required>
+        <a href="https://www.inegi.org.mx/scian/" target="_blank" style="color: #4a90e2; font-size: 9pt; text-decoration: none; margin-left: 10px;">📋 Consultar códigos SCIAN</a>
+    </td>
+</tr>
+
+            </table>
+
+            <h2>DOMICILIO Y CONTACTO DE LA INSTALACIÓN A VERIFICAR</h2>
+            <table>
+                <tr>
+                    <td class="label-cell">CALLE:</td>
+                    <td colspan="5"><input type="text" name="calle" required></td>
+                </tr>
+                <tr class="row-numeros">
+                    <td class="label-cell">NÚMERO EXTERIOR:</td>
+                    <td><input type="text" name="num_exterior" required></td>
+                    <td class="label-cell">NÚMERO INTERIOR:</td>
+                    <td><input type="text" name="num_interior"style="width: 100px;"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">COLONIA O POBLACIÓN:</td>
+                    <td colspan="5"><input type="text" name="colonia" required></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">MUNICIPIO O ALCALDÍA:</td>
+                    <td colspan="5"><input type="text" name="municipio" required></td>
+                </tr>
+                <tr class="row-cp-estado">
+                    <td class="label-cell">CÓDIGO POSTAL:</td>
+                    <td><input type="text" name="codigo_postal" pattern="[0-9]{5}" maxlength="5" placeholder="00000" required></td>
+                    <td class="label-cell">ENTIDAD FEDERATIVA:</td>
+                    <td>
+                        <select name="estado" required>
+                            <option value="">Seleccione estado...</option>
+                            <option value="Aguascalientes">Aguascalientes</option>
+                            <option value="Baja California">Baja California</option>
+                            <option value="Baja California Sur">Baja California Sur</option>
+                            <option value="Campeche">Campeche</option>
+                            <option value="Chiapas">Chiapas</option>
+                            <option value="Chihuahua">Chihuahua</option>
+                            <option value="Ciudad de México">Ciudad de México</option>
+                            <option value="Coahuila">Coahuila</option>
+                            <option value="Colima">Colima</option>
+                            <option value="Durango">Durango</option>
+                            <option value="Guanajuato">Guanajuato</option>
+                            <option value="Guerrero">Guerrero</option>
+                            <option value="Hidalgo">Hidalgo</option>
+                            <option value="Jalisco">Jalisco</option>
+                            <option value="Estado de México">Estado de México</option>
+                            <option value="Michoacán">Michoacán</option>
+                            <option value="Morelos">Morelos</option>
+                            <option value="Nayarit">Nayarit</option>
+                            <option value="Nuevo León">Nuevo León</option>
+                            <option value="Oaxaca">Oaxaca</option>
+                            <option value="Puebla">Puebla</option>
+                            <option value="Querétaro">Querétaro</option>
+                            <option value="Quintana Roo">Quintana Roo</option>
+                            <option value="San Luis Potosí">San Luis Potosí</option>
+                            <option value="Sinaloa">Sinaloa</option>
+                            <option value="Sonora">Sonora</option>
+                            <option value="Tabasco">Tabasco</option>
+                            <option value="Tamaulipas">Tamaulipas</option>
+                            <option value="Tlaxcala">Tlaxcala</option>
+                            <option value="Veracruz">Veracruz</option>
+                            <option value="Yucatán">Yucatán</option>
+                            <option value="Zacatecas">Zacatecas</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr class="row-tel-email">
+                    <td class="label-cell">NÚMERO TELEFÓNICO:</td>
+                    <td><input type="tel" name="telefono_instalacion" pattern="[0-9]{10}" maxlength="10" placeholder="10 dígitos" required></td>
+                    <td class="label-cell">CORREO ELECTRÓNICO:</td>
+                    <td><input type="email" name="email_instalacion" placeholder="correo@ejemplo.com" required></td>
+                </tr>
+            </table>
+
+            <h2>DATOS DEL CLIENTE QUE FIRMA EL CONTRATO</h2>
+            <table>
+                <tr>
+                    <td class="label-cell">NOMBRE:</td>
+                    <td colspan="5"><input type="text" name="nombre_firma" required></td>
+                </tr>
+                <tr class="row-tel-email">
+                    <td class="label-cell">NÚMERO TELEFÓNICO:</td>
+                    <td><input type="tel" name="telefono_firma" pattern="[0-9]{10}" maxlength="10" placeholder="10 dígitos" required></td>
+                    <td class="label-cell">CORREO ELECTRÓNICO:</td>
+                    <td><input type="email" name="email_firma" placeholder="correo@ejemplo.com" required></td>
+                </tr>
+                <tr class="row-identificacion">
+                    <td class="label-cell">IDENTIFICACIÓN:</td>
+                    <td>
+                        <select name="tipo_id_firma" required>
+                            <option value="">Seleccione...</option>
+                            <option value="INE/IFE">INE/IFE</option>
+                            <option value="CURP">CURP</option>
+                            <option value="Credencial Elector">Credencial Elector</option>
+                            <option value="Cartilla Militar">Cartilla Militar</option>
+                            <option value="Pasaporte">Pasaporte</option>
+                            <option value="Forma Migratoria">Forma Migratoria</option>
+                        </select>
+                    </td>
+                    <td class="label-cell">No. DE IDENTIFICACIÓN:</td>
+                    <td><input type="text" name="numero_id_firma" required></td>
+                </tr>
+            </table>
+
+            <h2>PERSONA QUE ATIENDE LA INSPECCIÓN DE PARTE DEL CLIENTE</h2>
+            <table>
+                <tr>
+                    <td class="label-cell">NOMBRE:</td>
+                    <td colspan="5"><input type="text" name="nombre_inspeccion" required></td>
+                </tr>
+                <tr class="row-tel-email">
+                    <td class="label-cell">NÚMERO TELEFÓNICO:</td>
+                    <td><input type="tel" name="telefono_inspeccion" pattern="[0-9]{10}" maxlength="10" placeholder="10 dígitos" required></td>
+                    <td class="label-cell">CORREO ELECTRÓNICO:</td>
+                    <td><input type="email" name="email_inspeccion" placeholder="correo@ejemplo.com" required></td>
+                </tr>
+                <tr class="row-identificacion">
+                    <td class="label-cell">IDENTIFICACIÓN:</td>
+                    <td>
+                        <select name="tipo_id_inspeccion" required>
+                            <option value="">Seleccione...</option>
+                            <option value="INE/IFE">INE/IFE</option>
+                            <option value="CURP">CURP</option>
+                            <option value="Credencial Elector">Credencial Elector</option>
+                            <option value="Cartilla Militar">Cartilla Militar</option>
+                            <option value="Pasaporte">Pasaporte</option>
+                            <option value="Forma Migratoria">Forma Migratoria</option>
+                        </select>
+                    </td>
+                    <td class="label-cell">No. DE IDENTIFICACIÓN:</td>
+                    <td><input type="text" name="numero_id_inspeccion" required></td>
+                </tr>
+            </table>
+
+            <h2>CARACTERÍSTICAS DE LA INSTALACIÓN</h2>
+            <table>
+                <tr class="row-caracteristicas">
+                    <td class="label-cell">CARGA INSTALADA EN KW:</td>
+                    <td><input type="number" step="0.01" name="carga_instalada" placeholder="0.00" required></td>
+                    <td class="label-cell">TENSIÓN DE SUMINISTRO:</td>
+                    <td><input type="text" name="tension_suministro" placeholder="Ej: 220V, 440V" required></td>
+                </tr>
+                <tr class="row-caracteristicas">
+                    <td class="label-cell">ALCANCE EN KW:</td>
+                    <td><input type="number" step="0.01" name="alcance_kw" placeholder="0.00" required></td>
+                    <td class="label-cell">CAPACIDAD DE LA SUBESTACIÓN EN KVA (si está en el alcance):</td>
+                    <td><input type="number" step="0.01" name="capacidad_subestacion" placeholder="0.00"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell" style="vertical-align: top;">TIPO DE INSTALACIÓN:</td>
+                    <td colspan="5">
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="tipo_concentracion" id="concentracion">
+                                <label for="concentracion">LUGAR DE CONCENTRACIÓN PÚBLICA</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="tipo_peligrosa" id="peligrosa">
+                                <label for="peligrosa">ÁREA PELIGROSA</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="tipo_industria" id="industria">
+                                <label for="industria">INDUSTRIA</label>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell">OTRO:</td>
+                    <td colspan="5"><input type="text" name="tipo_otro" placeholder="Especifique otro tipo de instalación"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell" style="vertical-align: top;">TIPO DE VERIFICACIÓN:</td>
+                    <td colspan="5">
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="verif_nueva" id="verif_nueva">
+                                <label for="verif_nueva">INSTALACIÓN NUEVA</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="verif_ampliacion" id="verif_ampliacion">
+                                <label for="verif_ampliacion">AMPLIACIÓN DE INSTALACIÓN</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="verif_modificacion" id="verif_modificacion">
+                                <label for="verif_modificacion">MODIFICACIÓN DE INSTALACIÓN</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="verif_periodica" id="verif_periodica">
+                                <label for="verif_periodica">PERIÓDICA DE UNA INSTALACIÓN CON ÁREAS PELIGROSAS</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="verif_nom_2012" id="verif_nom">
+                                <label for="verif_nom">CONSTRUIDA ANTES DE NOM 001 SEDE 2012</label>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="notes">
+                <strong>Notas:</strong>
+                <ul>
+                    <li>Marque el recuadro del Tipo de Instalación y Tipo de Verificación correspondiente. Indique el otro tipo de instalación en su caso.</li>
+                    <li>Número de identificación: Clave Única del Registro de Población (CURP), clave de elector de la credencial para votar, la matrícula de la cartilla militar o el número de pasaporte. En caso de ser extranjero el folio de la Forma Migratoria.</li>
+                </ul>
+            </div>
+
+            <div class="signature-section">
+                <p>FIRMA DEL CLIENTE</p>
+                <div class="signature-line"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">ENVIAR FORMULARIO</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('serviceForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const successMsg = document.getElementById('successMsg');
+            const errorMsg = document.getElementById('errorMsg');
+            const submitBtn = document.querySelector('.submit-btn');
+            
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'ENVIANDO...';
+
+            try {
+                const formData = new FormData(e.target);
+                const data = {};
+                
+                formData.forEach((value, key) => {
+                    data[key] = value;
+                });
+                
+                data.fecha_envio = new Date().toISOString();
+                const registroId = `registro_${Date.now()}`;
+                
+                await window.storage.set(registroId, JSON.stringify(data), false);
+                
+                successMsg.style.display = 'block';
+                e.target.reset();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 5000);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '✗ Error al enviar: ' + error.message;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'ENVIAR FORMULARIO';
+            }
+        });
+
+        // Convertir RFC a mayúsculas automáticamente
+        document.querySelector('input[name="rfc"]').addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+        });
+    </script>
+</body>
+</html>
